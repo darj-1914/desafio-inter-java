@@ -1,4 +1,4 @@
-import { CreateTaskPayload, Task } from "./types";
+import { CreateTaskPayload, Task, UpdateTaskPayload } from "./types";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080/api";
 
@@ -31,4 +31,24 @@ export async function createTask(payload: CreateTaskPayload): Promise<Task> {
   });
 
   return parseResponse<Task>(response);
+}
+
+export async function updateTask(taskId: string, payload: UpdateTaskPayload): Promise<Task> {
+  const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  return parseResponse<Task>(response);
+}
+
+export async function deleteTask(taskId: string): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
+    method: "DELETE"
+  });
+
+  return parseResponse<void>(response);
 }
